@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 7 English Scholarship Selection Exam (Answer Sheet)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js for Visual Reports -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Times New Roman Academic Aesthetic */
+        :root {
+            --primary-gold: #c5a059;
+            --primary-navy: #0f172a;
+            --glass-white: rgba(255, 255, 255, 0.95);
+        }
+
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            background: radial-gradient(circle at top right, #1e293b, #0f172a);
+            color: #334155;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism Panel */
+        .glass-panel {
+            background: var(--glass-white);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            border-radius: 12px;
+        }
+
+        /* Typography */
+        h1, h2, h3 {
+            letter-spacing: -0.02em;
+        }
+        
+        .exam-title {
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        /* Inputs */
+        .academic-input {
+            font-family: 'Times New Roman', serif;
+            border: 2px solid #cbd5e1;
+            transition: all 0.3s ease;
+        }
+        .academic-input:focus {
+            border-color: var(--primary-navy);
+            box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.1);
+            outline: none;
+        }
+
+        /* Buttons */
+        .btn-academic {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            color: white;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 1px solid #334155;
+        }
+        .btn-academic:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        /* Options */
+        .option-bubble {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 2px solid #cbd5e1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: white;
+            color: #64748b;
+        }
+        
+        .option-bubble:hover {
+            border-color: var(--primary-navy);
+            color: var(--primary-navy);
+            transform: scale(1.05);
+        }
+
+        .option-bubble.selected {
+            background: var(--primary-navy);
+            color: var(--primary-gold);
+            border-color: var(--primary-navy);
+            box-shadow: 0 0 15px rgba(15, 23, 42, 0.3);
+        }
+
+        /* Timers */
+        .timer-bar {
+            transition: width 1s linear;
+        }
+
+        /* Animations */
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .fade-in { animation: fadeIn 0.5s ease-out forwards; }
+        
+        /* Print styles for Report */
+        @media print {
+            .no-print { display: none; }
+            body { background: white; color: black; }
+            .glass-panel { box-shadow: none; border: none; }
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center p-4">
+
+    <!-- SCREEN 1: LOGIN -->
+    <div id="screen-login" class="w-full max-w-3xl glass-panel p-10 fade-in text-center relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-blue-900 via-blue-700 to-blue-900"></div>
+        
+        <div class="mb-8">
+            <i class="fas fa-university text-6xl text-blue-900 mb-4"></i>
+            <h1 class="text-4xl font-bold text-slate-800 exam-title mb-2">English Scholarship Selection Exam</h1>
+            <p class="text-xl text-slate-600 italic">Grade 7 Official Answer Sheet</p>
+        </div>
+
+        <div class="bg-blue-50 border border-blue-200 p-6 rounded-lg mb-8 text-left max-w-xl mx-auto">
+            <h3 class="font-bold text-blue-900 border-b border-blue-200 pb-2 mb-3">
+                <i class="fas fa-exclamation-circle mr-2"></i>Examination Protocols
+            </h3>
+            <ul class="list-disc pl-5 space-y-2 text-slate-700">
+                <li>Total Questions: <strong>60 Items</strong></li>
+                <li>Total Duration: <strong>60 Minutes</strong></li>
+                <li>Time Per Question: <strong>60 Seconds (Strict)</strong></li>
+                <li>Navigation: <strong>Forward Only</strong> (No Return)</li>
+            </ul>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-xl mx-auto">
+            <div class="text-left">
+                <label class="block font-bold text-slate-700 mb-2">Student Name</label>
+                <input type="text" id="studentName" class="academic-input w-full p-3 rounded text-lg" placeholder="Full Name">
+            </div>
+            <div class="text-left">
+                <label class="block font-bold text-slate-700 mb-2">Student Number</label>
+                <input type="text" id="studentNumber" class="academic-input w-full p-3 rounded text-lg" placeholder="e.g., 07-102">
+            </div>
+        </div>
+
+        <button onclick="startExam()" class="btn-academic w-full max-w-xl mt-8 py-4 rounded text-xl shadow-lg">
+            Start Examination <i class="fas fa-arrow-right ml-2"></i>
+        </button>
+    </div>
+
+    <!-- SCREEN 2: ACTIVE EXAM -->
+    <div id="screen-exam" class="hidden w-full max-w-4xl glass-panel relative overflow-hidden h-[90vh] flex flex-col">
+        <!-- Header -->
+        <div class="bg-slate-900 text-white p-4 flex justify-between items-center z-10 shadow-md">
+            <div class="flex items-center gap-4">
+                <div class="text-gold-400 font-bold text-xl">
+                    <span class="text-slate-400 text-sm uppercase mr-2">Question</span>
+                    <span id="q-current" class="text-yellow-500 text-2xl">1</span><span class="text-slate-500">/60</span>
+                </div>
+                <!-- Dynamic Category Badge -->
+                <div class="bg-slate-800 px-3 py-1 rounded-full text-sm border border-slate-700 font-bold text-blue-200" id="q-category">
+                    Section 1: Short Conversation
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-6">
+                <div class="text-right">
+                    <div class="text-[10px] uppercase text-slate-400 tracking-widest">Question Timer</div>
+                    <div id="timer-question" class="text-2xl font-mono font-bold text-red-400">01:00</div>
+                </div>
+                <div class="h-8 w-px bg-slate-700"></div>
+                <div class="text-right">
+                    <div class="text-[10px] uppercase text-slate-400 tracking-widest">Total Time</div>
+                    <div id="timer-global" class="text-2xl font-mono font-bold text-white">60:00</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Question Timer Bar -->
+        <div class="w-full bg-slate-200 h-2">
+            <div id="timer-bar-fill" class="h-full bg-blue-600 timer-bar" style="width: 100%"></div>
+        </div>
+
+        <!-- Main Content (Centered) -->
+        <div class="flex-1 flex flex-col items-center justify-center p-8 text-center bg-slate-50 relative">
+            
+            <!-- Watermark -->
+            <div class="absolute inset-0 flex items-center justify-center opacity-5 pointer-events-none">
+                <i class="fas fa-book-open text-9xl"></i>
+            </div>
+
+            <h2 class="text-3xl font-bold text-slate-800 mb-2 z-10">Select Your Answer</h2>
+            <p class="text-slate-500 mb-12 z-10 italic">Refer to your physical question paper for item #<span id="q-display-num">1</span></p>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 z-10">
+                <div class="flex flex-col items-center gap-2 group">
+                    <div class="option-bubble" onclick="selectOption('A')" id="opt-A">A</div>
+                </div>
+                <div class="flex flex-col items-center gap-2 group">
+                    <div class="option-bubble" onclick="selectOption('B')" id="opt-B">B</div>
+                </div>
+                <div class="flex flex-col items-center gap-2 group">
+                    <div class="option-bubble" onclick="selectOption('C')" id="opt-C">C</div>
+                </div>
+                <div class="flex flex-col items-center gap-2 group">
+                    <div class="option-bubble" onclick="selectOption('D')" id="opt-D">D</div>
+                </div>
+            </div>
+
+            <div id="feedback-msg" class="mt-8 h-6 text-slate-400 text-sm font-bold opacity-0 transition-opacity">
+                Answer Recorded
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="p-4 bg-white border-t border-slate-200 flex justify-between items-center">
+            <div class="text-xs text-slate-400">
+                Grade 7 Scholarship Selection • Official Edition
+            </div>
+            <button onclick="nextQuestion()" class="btn-academic py-3 px-8 rounded shadow text-lg flex items-center gap-2">
+                Next Item <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- SCREEN 3: REPORT -->
+    <div id="screen-report" class="hidden w-full max-w-5xl glass-panel p-8 fade-in h-[95vh] overflow-y-auto">
+        <div id="report-content">
+            <!-- Report Header -->
+            <div class="text-center border-b-2 border-slate-800 pb-6 mb-8">
+                <div class="flex justify-between items-end mb-4">
+                    <div class="text-left">
+                        <h1 class="text-3xl font-bold text-slate-900">Official Grading Report</h1>
+                        <p class="text-slate-600">English Scholarship Selection Exam</p>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-sm text-slate-500">Date Generated</div>
+                        <div class="font-bold" id="report-date"></div>
+                    </div>
+                </div>
+                
+                <div class="bg-slate-100 p-4 rounded border border-slate-300 flex justify-between items-center">
+                    <div>
+                        <span class="block text-xs text-slate-500 uppercase">Student Name</span>
+                        <span class="text-xl font-bold text-slate-800" id="rpt-name">--</span>
+                    </div>
+                    <div>
+                        <span class="block text-xs text-slate-500 uppercase">Student Number</span>
+                        <span class="text-xl font-bold text-slate-800" id="rpt-num">--</span>
+                    </div>
+                    <div class="text-right">
+                        <span class="block text-xs text-slate-500 uppercase">Final Score</span>
+                        <span class="text-4xl font-bold text-blue-900" id="rpt-score">0/60</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analysis Section -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                <!-- Visual Chart -->
+                <div class="bg-white p-4 rounded border border-slate-200 shadow-sm">
+                    <h3 class="font-bold text-slate-700 mb-4 border-b pb-2">Proficiency by Section</h3>
+                    <canvas id="performanceChart"></canvas>
+                </div>
+
+                <!-- Textual Feedback -->
+                <div class="space-y-4">
+                    <div class="bg-green-50 border-l-4 border-green-600 p-4 rounded shadow-sm">
+                        <h4 class="font-bold text-green-800 mb-1"><i class="fas fa-check-circle mr-2"></i>Targeted Strengths</h4>
+                        <p class="text-sm text-green-900 leading-relaxed" id="txt-strengths">Analyzing performance...</p>
+                    </div>
+                    
+                    <div class="bg-amber-50 border-l-4 border-amber-600 p-4 rounded shadow-sm">
+                        <h4 class="font-bold text-amber-800 mb-1"><i class="fas fa-exclamation-triangle mr-2"></i>Focus Areas</h4>
+                        <p class="text-sm text-amber-900 leading-relaxed" id="txt-weaknesses">Analyzing performance...</p>
+                    </div>
+
+                    <div class="bg-blue-50 border-l-4 border-blue-600 p-4 rounded shadow-sm">
+                         <h4 class="font-bold text-blue-800 mb-1"><i class="fas fa-info-circle mr-2"></i>Evaluator's Note</h4>
+                         <p class="text-sm text-blue-900">This automated report evaluates performance across all 6 sections. Pay close attention to Section 6 (Error Identification) as it serves as the primary discriminator for scholarship selection.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Table (Hidden initially for UI cleaniness, generated for Word doc) -->
+            <div class="mt-8">
+                <h3 class="font-bold text-slate-800 mb-4">Detailed Answer Breakdown</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm text-left border-collapse border border-slate-300">
+                        <thead class="bg-slate-800 text-white">
+                            <tr>
+                                <th class="p-2 border border-slate-600">Q#</th>
+                                <th class="p-2 border border-slate-600">Section</th>
+                                <th class="p-2 border border-slate-600">Correct Key</th>
+                                <th class="p-2 border border-slate-600">Your Ans</th>
+                                <th class="p-2 border border-slate-600">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rpt-table-body" class="bg-white">
+                            <!-- JS Injected -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="mt-8 flex justify-center gap-4 no-print pb-8">
+            <button onclick="downloadReport()" class="btn-academic py-3 px-6 rounded shadow bg-blue-800 border-blue-900">
+                <i class="fas fa-file-word mr-2"></i> Download Grading Report (.doc)
+            </button>
+            <button onclick="location.reload()" class="btn-academic py-3 px-6 rounded shadow bg-slate-600 border-slate-700">
+                New Exam Session
+            </button>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // --- DATA CONFIGURATION ---
+        // Official Keys for Q1-Q60
+        const answerKeys = [
+            'B', 'C', 'B', 'C', 'B', 'C', 'B', 'C', 'C', 'C', 
+            'B', 'B', 'B', 'A', 'A', 'B', 'B', 'C', 'B', 'C',
+            'D', 'A', 'B', 'C', 'C', 'D', 'B', 'B', 'B', 'C',
+            'B', 'B', 'A', 'A', 'B', 'B', 'B', 'A', 'C', 'A',
+            'B', 'C', 'B', 'C', 'B', 'B', 'B', 'A', 'C', 'B',
+            'B', 'C', 'A', 'C', 'B', 'B', 'C', 'B', 'B', 'A'
+        ];
+
+        // Official Section Mapping
+        // Q1-5: Section 1
+        // Q6-15: Section 2
+        // Q16-30: Section 3
+        // Q31-40: Section 4
+        // Q41-50: Section 5
+        // Q51-60: Section 6
+        function getCategoryData(index) {
+            const qNum = index + 1;
+            if (qNum <= 5) return { id: "Section 1", name: "Short Conversation" };
+            if (qNum <= 15) return { id: "Section 2", name: "Vocabulary Use" };
+            if (qNum <= 30) return { id: "Section 3", name: "Grammar Guidelines" };
+            if (qNum <= 40) return { id: "Section 4", name: "Cloze Test" };
+            if (qNum <= 50) return { id: "Section 5", name: "Passage Reading" };
+            return { id: "Section 6", name: "Error Identification" };
+        }
+
+        // --- STATE ---
+        let currentQuestion = 0;
+        let userAnswers = new Array(60).fill(null);
+        let globalTime = 3600; // 60 mins
+        let questionTime = 60; // 60 secs (1 min)
+        let globalInterval, questionInterval;
+        let selectedOption = null;
+
+        // --- CORE FUNCTIONS ---
+
+        function startExam() {
+            const name = document.getElementById('studentName').value;
+            const num = document.getElementById('studentNumber').value;
+            if (!name || !num) { alert("Please enter Student Name and Number."); return; }
+
+            document.getElementById('screen-login').classList.add('hidden');
+            document.getElementById('screen-exam').classList.remove('hidden');
+            document.getElementById('screen-exam').classList.add('flex'); // Restore flex
+
+            startGlobalTimer();
+            loadQuestion(0);
+        }
+
+        function loadQuestion(index) {
+            currentQuestion = index;
+            selectedOption = null;
+            
+            // UI Reset
+            document.querySelectorAll('.option-bubble').forEach(el => el.classList.remove('selected'));
+            document.getElementById('feedback-msg').style.opacity = '0';
+            
+            // Text Updates
+            const catData = getCategoryData(index);
+            document.getElementById('q-current').innerText = index + 1;
+            document.getElementById('q-display-num').innerText = index + 1;
+            document.getElementById('q-category').innerText = `${catData.id}: ${catData.name}`;
+
+            // Timer Reset
+            startQuestionTimer();
+        }
+
+        function selectOption(opt) {
+            // UI Selection
+            document.querySelectorAll('.option-bubble').forEach(el => el.classList.remove('selected'));
+            document.getElementById(`opt-${opt}`).classList.add('selected');
+            
+            selectedOption = opt;
+            
+            // Immediate feedback animation
+            const feedback = document.getElementById('feedback-msg');
+            feedback.style.opacity = '1';
+            feedback.innerText = `Selected: ${opt}`;
+        }
+
+        function nextQuestion() {
+            // Save answer
+            userAnswers[currentQuestion] = selectedOption ? selectedOption : "Skipped";
+
+            // Logic
+            if (currentQuestion < 59) {
+                loadQuestion(currentQuestion + 1);
+            } else {
+                finishExam();
+            }
+        }
+
+        // --- TIMERS ---
+
+        function startGlobalTimer() {
+            globalInterval = setInterval(() => {
+                globalTime--;
+                const m = Math.floor(globalTime / 60).toString().padStart(2, '0');
+                const s = (globalTime % 60).toString().padStart(2, '0');
+                document.getElementById('timer-global').innerText = `${m}:${s}`;
+
+                if (globalTime <= 0) finishExam();
+            }, 1000);
+        }
+
+        function startQuestionTimer() {
+            clearInterval(questionInterval);
+            questionTime = 60; // 60 Seconds
+            const bar = document.getElementById('timer-bar-fill');
+            
+            // Reset visual
+            bar.style.width = '100%';
+            bar.classList.remove('bg-red-600');
+            bar.classList.add('bg-blue-600');
+            document.getElementById('timer-question').innerText = "01:00";
+
+            questionInterval = setInterval(() => {
+                questionTime--;
+                
+                // Update text with correct mm:ss formatting
+                const m = Math.floor(questionTime / 60).toString().padStart(2, '0');
+                const s = (questionTime % 60).toString().padStart(2, '0');
+                document.getElementById('timer-question').innerText = `${m}:${s}`;
+                
+                // Update Bar (based on 60s total)
+                const pct = (questionTime / 60) * 100;
+                bar.style.width = `${pct}%`;
+
+                // Critical warning
+                if (questionTime < 10) {
+                    bar.classList.remove('bg-blue-600');
+                    bar.classList.add('bg-red-600');
+                    document.getElementById('timer-question').classList.add('animate-pulse');
+                } else {
+                    document.getElementById('timer-question').classList.remove('animate-pulse');
+                }
+
+                if (questionTime <= 0) {
+                    clearInterval(questionInterval);
+                    nextQuestion(); // Auto advance
+                }
+            }, 1000);
+        }
+
+        function finishExam() {
+            clearInterval(globalInterval);
+            clearInterval(questionInterval);
+            
+            // Save last question if timer ran out right there
+            if (userAnswers[currentQuestion] === null) {
+                userAnswers[currentQuestion] = selectedOption ? selectedOption : "Skipped";
+            }
+
+            document.getElementById('screen-exam').classList.add('hidden');
+            document.getElementById('screen-report').classList.remove('hidden');
+            
+            generateReport();
+        }
+
+        // --- GRADING & REPORTING ---
+
+        function generateReport() {
+            document.getElementById('report-date').innerText = new Date().toLocaleDateString();
+            document.getElementById('rpt-name').innerText = document.getElementById('studentName').value;
+            document.getElementById('rpt-num').innerText = document.getElementById('studentNumber').value;
+
+            let score = 0;
+            
+            // 6-Section Breakdown
+            const stats = {
+                "Short Conversation": { correct: 0, total: 5 },
+                "Vocabulary Use": { correct: 0, total: 10 },
+                "Grammar Guidelines": { correct: 0, total: 15 },
+                "Cloze Test": { correct: 0, total: 10 },
+                "Passage Reading": { correct: 0, total: 10 },
+                "Error Identification": { correct: 0, total: 10 }
+            };
+
+            const tbody = document.getElementById('rpt-table-body');
+            tbody.innerHTML = '';
+
+            // Grading Loop
+            userAnswers.forEach((ans, i) => {
+                const correctKey = answerKeys[i];
+                const catData = getCategoryData(i);
+                const categoryName = catData.name;
+                
+                const isCorrect = ans === correctKey;
+
+                if (isCorrect) {
+                    score++;
+                    stats[categoryName].correct++;
+                }
+
+                // Populate Table
+                const row = `
+                    <tr class="${isCorrect ? 'bg-green-50' : 'bg-red-50'} border-b border-slate-200">
+                        <td class="p-2 border-r border-slate-200 font-bold">${i + 1}</td>
+                        <td class="p-2 border-r border-slate-200 text-xs">${catData.id}: ${categoryName}</td>
+                        <td class="p-2 border-r border-slate-200 font-mono font-bold">${correctKey}</td>
+                        <td class="p-2 border-r border-slate-200 font-mono">${ans}</td>
+                        <td class="p-2 font-bold ${isCorrect ? 'text-green-700' : 'text-red-700'}">
+                            ${isCorrect ? 'Correct' : 'Incorrect'}
+                        </td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+
+            // UI Score
+            document.getElementById('rpt-score').innerText = `${score}/60`;
+
+            // Chart Generation
+            const ctx = document.getElementById('performanceChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: Object.keys(stats),
+                    datasets: [{
+                        label: 'Correct Answers',
+                        data: Object.values(stats).map(s => s.correct),
+                        backgroundColor: [
+                            '#1e3a8a', // Navy (Conv)
+                            '#c5a059', // Gold (Vocab)
+                            '#0f172a', // Slate (Grammar)
+                            '#059669', // Emerald (Cloze)
+                            '#7c3aed', // Violet (Reading)
+                            '#db2777'  // Pink (Error ID)
+                        ],
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    scales: { y: { beginAtZero: true } },
+                    plugins: { legend: { display: false } }
+                }
+            });
+
+            // Strengths & Weaknesses Logic
+            let strong = [];
+            let weak = [];
+            
+            for (const [cat, data] of Object.entries(stats)) {
+                const pct = data.correct / data.total;
+                if (pct >= 0.75) strong.push(`${cat} (${data.correct}/${data.total})`);
+                if (pct < 0.50) weak.push(`${cat} (${data.correct}/${data.total})`);
+            }
+
+            document.getElementById('txt-strengths').innerText = strong.length > 0 
+                ? `The student demonstrated high proficiency in: ${strong.join(', ')}.` 
+                : "No specific strengths identified above 75% accuracy.";
+
+            document.getElementById('txt-weaknesses').innerText = weak.length > 0 
+                ? `Review is recommended in: ${weak.join(', ')}.` 
+                : "Consistent performance across all sections.";
+        }
+
+        // --- WORD DOWNLOAD ---
+        function downloadReport() {
+            const name = document.getElementById('studentName').value;
+            const content = document.getElementById('report-content').innerHTML;
+            
+            // Clean content for Word (remove canvas, replace with text)
+            const safeContent = content.replace('<canvas id="performanceChart"></canvas>', '<p>[See Web Version for Visual Chart]</p>');
+            
+            const header = `
+            <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+            <head><meta charset='utf-8'><title>Grading Report</title>
+            <style>
+                body { font-family: 'Times New Roman', serif; }
+                table { border-collapse: collapse; width: 100%; margin-top: 20px; }
+                td, th { border: 1px solid #000; padding: 5px; text-align: center; }
+                th { background-color: #eee; }
+                h1 { color: #1e3a8a; }
+                .bg-green-50 { background-color: #dcfce7; }
+                .bg-red-50 { background-color: #fee2e2; }
+            </style>
+            </head><body>`;
+            
+            const footer = "</body></html>";
+            const sourceHTML = header + safeContent + footer;
+
+            const blob = new Blob(['\ufeff', sourceHTML], { type: 'application/msword' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `Grading_Report_${name.replace(/\s/g,'_')}.doc`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+    </script>
+</body>
+</html>
